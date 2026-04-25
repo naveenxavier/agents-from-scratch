@@ -9,7 +9,7 @@ A hands-on live workshop series teaching entrepreneurs/founders to build and dep
 
 ## Format
 - 4 sessions × 2 hours each — live workshops
-- Tools: Claude API / Anthropic Python SDK
+- Tools: LangChain + Groq (free API) + LangGraph
 - Approach: Problem-Driven (real founder problem solved each session)
 
 ## Session Structure (each session)
@@ -49,8 +49,10 @@ A hands-on live workshop series teaching entrepreneurs/founders to build and dep
 - Challenge / extension exercise
 - README with setup instructions
 
-## Claude API Notes
-- `system` prompt is a top-level param (separate from `messages`)
-- `max_tokens` is required
-- Tool results: `role: user` + `type: tool_result` block
-- Agentic loop: `while True` until `stop_reason != "tool_use"`
+## Stack Notes
+- LLM: `ChatGroq` with `llama-3.3-70b-versatile` (free tier, 14,400 req/day)
+- Tools: `@tool` decorator from `langchain_core.tools`
+- Web search: `TavilySearch` from `langchain_tavily` (free tier, 1,000 searches/month)
+- Agentic loop: `create_react_agent` from `langgraph.prebuilt`
+- Memory: `memory.json` flat file (load → inject into system prompt → save)
+- API keys: `GROQ_API_KEY` + `TAVILY_API_KEY` in `.env`
